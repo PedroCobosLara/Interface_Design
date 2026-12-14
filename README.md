@@ -5,8 +5,7 @@
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Flexbox](https://img.shields.io/badge/Flexbox-E34F26?style=for-the-badge)
-![Grid](https://img.shields.io/badge/Grid-1572B6?style=for-the-badge)
+
 
 [![Último commit](https://img.shields.io/github/last-commit/PedroCobosLara/Interface_Design?style=flat-square&color=E34F26&label=%C3%9Altima%20actualizaci%C3%B3n)](https://github.com/PedroCobosLara/Interface_Design/commits/main/)
 ![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-1572B6?style=flat-square)
