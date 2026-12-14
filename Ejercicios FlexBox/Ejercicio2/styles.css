@@ -1,0 +1,40 @@
+/* Estilos generales */
+
+body {
+  margin: 0;
+}
+
+.contenedor {
+  box-sizing: border-box;
+  border: 2px solid red;
+  text-align: center;
+  color: white;
+  font-size: 6rem;
+}
+
+.contenedor > :nth-child(1),
+.contenedor > :nth-child(10) { background: lightgreen; }
+.contenedor > :nth-child(2) { background: lightskyblue; }
+.contenedor > :nth-child(3) { background: magenta; }
+.contenedor > :nth-child(4) { background: black; }
+.contenedor > :nth-child(5) { background: yellow; }
+.contenedor > :nth-child(6) { background: chocolate; }
+.contenedor > :nth-child(7) { background: red; }
+.contenedor > :nth-child(8) { background: lightgray; }
+.contenedor > :nth-child(9) { background: greenyellow; }
+
+/* Flexbox */
+
+.contenedor {
+  /* flex convierte los diez div hijos en elementos flexibles. Con inline-flex
+     también lo serían, pero el contenedor no ocuparía todo el ancho por defecto. */
+  display: flex;
+
+  /* flex-direction controla la dirección de colocación. column apila del 1
+     al 10 desde arriba; column-reverse empieza abajo con el 1, de modo que
+     arriba se ve el 10. Solo cambia el orden visual, no el orden de lectura
+     del HTML. row y row-reverse hacen el mismo recorrido en horizontal.
+     El eje transversal es ahora horizontal: como las cajas tienen ancho
+     automático, la alineación predeterminada las estira de lado a lado. */
+  flex-direction: column-reverse;
+}

@@ -1,0 +1,106 @@
+/* Estilos generales */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #263746;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  padding: 1.25rem;
+  background: #263746;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.panel {
+  width: 90%;
+  margin: 1.25rem auto;
+  border: 2px solid #536575;
+  background: white;
+}
+
+.categorias {
+  min-height: 410px;
+  padding: 1.25rem;
+}
+
+article {
+  min-width: 0;
+  min-height: 135px;
+  padding: .5rem;
+  border: 1px solid #3498db;
+  border-radius: .3rem;
+  background: #dfe6e9;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+article span {
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: .75rem 0 .4rem; font-size: 1rem;
+}
+
+p {
+  margin: 0; font-size: .875rem;
+}
+
+/* Flexbox */
+
+.categorias {
+  /* Primer contenedor flex: distribuye los article, no su texto. Al usar la
+     dirección predeterminada row, cada línea es una fila de tarjetas. */
+  display: flex;
+
+  /* wrap permite crear otra fila. nowrap intentaría mantener una única fila;
+     wrap-reverse situaría las filas nuevas por encima de las anteriores. */
+  flex-wrap: wrap;
+
+  /* column-gap deja entre tarjetas contiguas un 5% del ancho interior del
+     contenedor, sin añadir hueco en los bordes. row-gap separaría filas.
+     La abreviatura gap: 1rem 5% definiría filas y columnas, en ese orden;
+     con un solo valor (gap: 1rem) ambas separaciones serían iguales. */
+  column-gap: 5%;
+
+  /* align-items: center centra cada tarjeta en la altura de SU fila, incluso
+     si otra tarjeta tiene más texto. flex-start las alinearía por arriba;
+     flex-end, por abajo; stretch estiraría las de altura automática, y
+     baseline alinearía sus líneas de base. Para cambiar una sola tarjeta
+     se usaría align-self en ese article en vez de align-items en el padre. */
+  align-items: center;
+}
+
+article {
+  /* Esta tarjeta es un hijo flexible de .categorias. flex: 1 1 30% indica:
+     1. flex-grow: 1 permite crecer. Si sobra ancho, cada tarjeta de la fila
+        recibe la misma porción extra porque todas tienen el mismo factor.
+     2. flex-shrink: 1 permite encogerse si falta ancho; el reparto tiene
+        en cuenta tanto el factor como la base. No significa reducir un 1%.
+     3. flex-basis: 30% da a cada tarjeta un ancho inicial del 30% del padre.
+     Aquí tres bases del 30% y dos huecos del 5% ya suman el 100%: no queda
+     ancho que repartir. La cuarta tarjeta inicia la fila siguiente. */
+  flex: 1 1 30%;
+
+  /* Segundo contenedor flex: el article organiza sus propios hijos (icono,
+     título y descripción) de forma independiente a la fila de tarjetas. */
+  display: flex;
+
+  /* column cambia el eje principal a vertical y coloca el icono arriba.
+     column-reverse lo pondría abajo; row y row-reverse colocarían los tres
+     hijos en horizontal, en orden normal o inverso. */
+  flex-direction: column;
+
+  /* center agrupa el contenido en el centro VERTICAL porque el eje es column.
+     flex-start lo llevaría arriba y flex-end abajo. space-between, en cambio,
+     pondría el icono arriba y la descripción abajo, con huecos interiores.
+     El centrado horizontal del texto lo hace text-align: center. */
+  justify-content: center;
+}

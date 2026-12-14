@@ -1,0 +1,49 @@
+/* Estilos generales */
+
+body {
+  margin: 0;
+}
+
+.contenedor {
+  box-sizing: border-box;
+  border: 2px solid red;
+  text-align: center;
+  color: white;
+  font-size: min(4rem, 18dvh);
+  line-height: 1.2;
+}
+
+.contenedor > :nth-child(1),
+.contenedor > :nth-child(10) { background: lightgreen; }
+.contenedor > :nth-child(2) { background: lightskyblue; }
+.contenedor > :nth-child(3) { background: magenta; }
+.contenedor > :nth-child(4) { background: black; }
+.contenedor > :nth-child(5) { background: yellow; }
+.contenedor > :nth-child(6) { background: chocolate; }
+.contenedor > :nth-child(7) { background: red; }
+.contenedor > :nth-child(8) { background: lightgray; }
+.contenedor > :nth-child(9) { background: greenyellow; }
+
+/* Flexbox */
+
+.contenedor {
+  /* El contenedor flex organiza sus hijos directos; la dirección inicial
+     es row, así que los números se colocan de izquierda a derecha. */
+  display: flex;
+
+  /* wrap abre una fila cuando la siguiente caja ya no cabe.
+     nowrap (valor inicial) mantiene una sola línea aunque haya desbordamiento.
+     wrap-reverse apila las filas en el sentido transversal contrario:
+     cambia qué fila queda arriba, no el orden de los números dentro de ella. */
+  flex-wrap: wrap;
+}
+
+.contenedor > div {
+  /* flex: 0 0 calc(100% / 3) contiene tres valores:
+     1. flex-grow: 0 impide crecer. Si fuera 1, el 10 llenaría la última fila.
+     2. flex-shrink: 0 impide reducir la base si falta espacio en su línea.
+     3. flex-basis: calc(100% / 3) fija el ancho de partida en un tercio
+        del ancho interior del contenedor. calc(...) entero es UN valor.
+     El cuarto número pasa a otra línea por el wrap del padre. */
+  flex: 0 0 calc(100% / 3);
+}

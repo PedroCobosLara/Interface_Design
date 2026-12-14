@@ -1,0 +1,45 @@
+/* Estilos generales */
+
+body { margin: 0; }
+nav, footer { padding: 1rem; background: black; color: white; }
+nav a { padding: 1rem; color: inherit; text-decoration: none; text-align: center; }
+main { margin-block: 1rem; }
+section, aside { padding: 1.5rem; }
+section { background: #f8f8f8; }
+aside { background: #e8e8e8; }
+footer { text-align: center; }
+
+/* Flexbox */
+
+nav, main {
+  /* Cada contenedor ocupa el ancho disponible. Dentro de nav los enlaces
+     forman una fila; dentro de main la sección precede a la barra lateral. */
+  display: flex;
+}
+
+section {
+  /* 2 (grow): recibe dos partes del ancho libre; 1 (shrink): puede encoger;
+     0 (basis): el reparto parte de cero, no de la longitud del texto. */
+  flex: 2 1 0;
+}
+
+aside {
+  /* 1 (grow): recibe una parte; 1 (shrink): puede encoger; 0 (basis):
+     parte de la misma base que section. El padding se añade al contenido. */
+  flex: 1 1 0;
+}
+
+@media (width < 600px) {
+  nav, main {
+    /* column cambia el eje principal a vertical sin invertir el orden. La
+       barra queda debajo y los enlaces se estiran a todo el ancho interior
+       del menú. column-reverse pondría el último elemento arriba. */
+    flex-direction: column;
+  }
+
+  section, aside {
+    /* initial equivale a 0 1 auto: no reclaman altura sobrante, pueden
+       encoger y su altura de partida vuelve a depender del contenido. */
+    flex: initial;
+  }
+}

@@ -1,0 +1,40 @@
+/* Estilos generales */
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+nav { background: aqua; }
+main { background: #c1dbd4; text-indent: 1rem; padding-top: 1rem; }
+ul { margin: 1rem 8%; padding: 0; list-style: none; }
+li { border-bottom: 1px solid gray; }
+a { display: block; padding: .5rem 4%; text-decoration: none; overflow-wrap: anywhere; }
+
+/* Flexbox */
+
+body {
+  /* Solo nav y main son hijos directos. row, la dirección inicial, los pone
+     lado a lado; con column, el contenido quedaría debajo del menú. */
+  display: flex;
+}
+
+nav {
+  /* 1 (grow): recibe una parte del ancho libre. 1 (shrink): permite reducir
+     su base si falta espacio. 0 (basis): parte de cero, no del ancho del menú. */
+  flex: 1 1 0;
+}
+
+main {
+  /* 8 (grow): recibe ocho partes frente a una del menú, es decir, 8/9 del
+     ancho. 1 (shrink) permite ceder espacio; 0 (basis) iguala la base inicial. */
+  flex: 8 1 0;
+}
+
+ul {
+  /* Aquí los elementos flexibles son los li, no los dos bloques de la página. */
+  display: flex;
+
+  /* column enumera los enlaces de arriba abajo; column-reverse los invertiría. */
+  flex-direction: column;
+}

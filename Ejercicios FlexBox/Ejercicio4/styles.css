@@ -1,0 +1,67 @@
+/* Estilos generales */
+
+body {
+  margin: 0;
+}
+
+.contenedor {
+  box-sizing: border-box;
+  border: 2px solid red;
+  text-align: center;
+  color: white;
+  height: 100dvh;
+  
+  
+  
+  
+  font-size: min(4rem, 18dvh);
+  line-height: 1.2;
+}
+
+.contenedor > :nth-child(1),
+.contenedor > :nth-child(10) { background: lightgreen; }
+.contenedor > :nth-child(2) { background: lightskyblue; }
+.contenedor > :nth-child(3) { background: magenta; }
+.contenedor > :nth-child(4) { background: black; }
+.contenedor > :nth-child(5) { background: yellow; }
+.contenedor > :nth-child(6) { background: chocolate; }
+.contenedor > :nth-child(7) { background: red; }
+.contenedor > :nth-child(8) { background: lightgray; }
+.contenedor > :nth-child(9) { background: greenyellow; }
+
+/* Flexbox */
+
+.contenedor {
+  /* Activa Flexbox para los diez hijos directos. */
+  display: flex;
+
+  /* flex-flow combina dos propiedades del contenedor:
+     1. row (flex-direction): eje principal horizontal. row-reverse invierte
+        su sentido; column y column-reverse disponen los hijos en vertical.
+     2. wrap (flex-wrap): permite nuevas filas. nowrap fuerza una sola línea;
+        wrap-reverse crea líneas en el sentido transversal contrario.
+     Si omites una parte, toma su valor inicial: row o nowrap, respectivamente. */
+  flex-flow: row wrap;
+
+  /* justify-content reparte el espacio libre sobre el eje principal de CADA
+     fila. center deja la mitad a cada lado: solo se nota en la fila del 10.
+     flex-start lo llevaría al inicio y flex-end al final. Para separar varios
+     hijos están space-between, space-around y space-evenly (ver ejercicio 5). */
+  justify-content: center;
+
+  /* align-content coloca las LÍNEAS en el eje transversal cuando se permite
+     envolver y sobra altura. center agrupa las cuatro filas en el medio;
+     flex-start las agrupa arriba y flex-end abajo. stretch estira las líneas.
+     space-between reparte el sobrante solo entre filas; space-evenly deja
+     huecos iguales también en los bordes; space-around deja medio hueco en
+     cada borde. align-items, en cambio, alinea las cajas DENTRO de cada fila. */
+  align-content: center;
+}
+
+.contenedor > div {
+  /* 0 (flex-grow): no llenar el hueco de la última fila.
+     0 (flex-shrink): no reducir la caja por debajo de su base mediante Flexbox.
+     calc(100% / 3) (flex-basis): empezar con un tercio del ancho interior.
+     Así el 10 conserva su anchura y el padre tiene espacio para centrarlo. */
+  flex: 0 0 calc(100% / 3);
+}

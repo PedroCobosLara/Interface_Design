@@ -1,0 +1,63 @@
+/* Estilos generales */
+
+body { margin: 0; font: 1rem sans-serif; }
+article { min-width: 0; overflow-wrap: anywhere; }
+.cuerpo { padding: .5rem; border-inline: 1px solid silver; }
+h2, footer { margin: 0; color: white; text-align: center; font: inherit; }
+h2 { background: black; }
+footer { background: gray; }
+
+/* Flexbox */
+
+.tarjetas {
+  /* Los tres artículos comparten una fila; la tarjeta con más texto determina
+     su altura, ya que el contenedor no tiene un alto fijo. */
+  display: flex;
+
+  /* space-around deja en los extremos medio hueco interior. space-evenly
+     igualaría todos los huecos; space-between no dejaría huecos exteriores. */
+  justify-content: space-around;
+
+  /* stretch iguala las alturas de los artículos. Con flex-start cada uno
+     conservaría la altura de su propio contenido. */
+  align-items: stretch;
+}
+
+article {
+  /* 0 (grow) conserva los huecos; 1 (shrink) permite estrechar la tarjeta;
+     11rem (basis) da a todas el mismo ancho de partida. */
+  flex: 0 1 11rem;
+
+  /* Cada tarjeta distribuye su título, cuerpo y pie. */
+  display: flex;
+
+  /* column pone las tres zonas una debajo de otra; row las pondría en fila. */
+  flex-direction: column;
+}
+
+.cuerpo {
+  /* 1: absorbe el alto sobrante; 1: puede ceder espacio; auto: parte del
+     tamaño de su contenido. Así todos los pies quedan a la misma altura. */
+  flex: 1 1 auto;
+}
+
+h2, footer {
+  /* Cada barra centra su texto en sus propios ejes (aquí, una fila). */
+  display: flex;
+
+  /* center en el eje principal deja igual espacio a izquierda y derecha. */
+  justify-content: center;
+
+  /* center en el transversal deja igual espacio arriba y abajo. */
+  align-items: center;
+}
+
+h2 {
+  /* 0 0 40px: no crece, no encoge y su altura de partida es de 40px. */
+  flex: 0 0 40px;
+}
+
+footer {
+  /* 0 0 30px: tampoco crece ni encoge; el pie conserva sus 30px. */
+  flex: 0 0 30px;
+}

@@ -1,0 +1,61 @@
+/* Estilos generales */
+
+body { margin: 0; }
+
+figure {
+  box-sizing: border-box;
+  height: 400px;
+  min-width: 30%;
+  margin: 0;
+  border: 1px solid black;
+}
+
+img {
+  width: 50%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (width < 700px) {
+  img { width: 80%; }
+}
+
+/* Flexbox */
+
+.galeria {
+  /* La galería distribuye las tres figuras en una fila (row por defecto). */
+  display: flex;
+}
+
+figure {
+  /* 1 (grow) reparte el ancho libre por igual; 1 (shrink) permite ceder
+     espacio; 30% (basis) es el ancho de partida de cada figura. Las tres
+     bases suman el 90% y cada figura recibe un tercio del 10% restante. */
+  flex: 1 1 30%;
+
+  /* Cada figura es también contenedor: ahora el hijo que alineamos es la foto. */
+  display: flex;
+
+  /* Con eje principal horizontal, center deja igual espacio a izquierda y
+     derecha. flex-start o flex-end la acercarían al borde inicial o final. */
+  justify-content: center;
+
+  /* En el eje perpendicular, center coloca la foto a media altura. stretch
+     intentaría estirar un elemento con tamaño transversal automático. */
+  align-items: center;
+}
+
+@media (width < 700px) {
+  .galeria {
+    /* column apila las figuras. La alineación transversal predeterminada
+       (stretch) hace que cada figura de ancho automático ocupe toda la fila. */
+    flex-direction: column;
+  }
+
+  figure {
+    /* none equivale a 0 0 auto: ni crece ni se encoge y la base automática
+       toma ahora el alto de 400px. El eje interno de la foto no cambia. */
+    flex: none;
+  }
+}

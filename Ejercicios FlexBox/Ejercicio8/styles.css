@@ -1,0 +1,48 @@
+/* Estilos generales */
+
+body {
+  margin: 0;
+}
+
+.numeros {
+  color: white;
+  text-align: center;
+  font-size: min(4rem, 8vw);
+}
+
+.numeros > :nth-child(1) { background: lightgreen; }
+.numeros > :nth-child(2) { background: lightskyblue; }
+.numeros > :nth-child(3) { background: magenta; }
+.numeros > :nth-child(4) { background: black; }
+.numeros > :nth-child(5) { background: yellow; }
+.numeros > :nth-child(6) { background: chocolate; }
+.numeros > :nth-child(7) { background: red; }
+.numeros > :nth-child(8) { background: lightgray; }
+.numeros > :nth-child(9) { background: greenyellow; }
+.numeros > :nth-child(10) { background: lightgreen; }
+
+/* Flexbox */
+
+.numeros {
+  /* Los div directos son los elementos flexibles. Por defecto, row los pone
+     en horizontal y nowrap mantiene una sola fila. Con column se apilarían. */
+  display: flex;
+}
+
+.numeros > div {
+  /* flex: crecimiento reducción base. El primer 1 reparte el ancho libre
+     en partes iguales; el segundo 1 permite ceder espacio si falta. La base
+     0 hace que el reparto empiece en cero y no en el ancho de cada número.
+     Con base auto, el reparto dependería del contenido. */
+  flex: 1 1 0;
+}
+
+/* order solo cambia la posición visual. Se ordena de menor a mayor;
+   los empates mantienen el orden HTML. Los demás tienen order: 0. */
+.numeros > :nth-child(5) {
+  order: -1;
+}
+
+.numeros > :nth-child(6) {
+  order: 1;
+}

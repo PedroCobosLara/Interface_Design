@@ -1,0 +1,61 @@
+/* Estilos generales */
+
+body {
+  margin: 0;
+}
+
+.numeros {
+  color: white;
+  text-align: center;
+  font-size: min(4rem, 8vw);
+  height: 100dvh;
+  box-sizing: border-box;
+  border: 2px solid red;
+}
+
+.numeros > :nth-child(1) { background: lightgreen; }
+.numeros > :nth-child(2) { background: lightskyblue; }
+.numeros > :nth-child(3) { background: magenta; }
+.numeros > :nth-child(4) { background: black; }
+.numeros > :nth-child(5) { background: yellow; }
+.numeros > :nth-child(6) { background: chocolate; }
+.numeros > :nth-child(7) { background: red; }
+.numeros > :nth-child(8) { background: lightgray; }
+.numeros > :nth-child(9) { background: greenyellow; }
+.numeros > :nth-child(10) { background: lightgreen; }
+
+/* Flexbox */
+
+.numeros {
+  /* Los div directos son los elementos flexibles. Por defecto, row los pone
+     en horizontal y nowrap mantiene una sola fila. Con column se apilarían. */
+  display: flex;
+
+  /* Alineación vertical común: flex-start coloca las cajas arriba; center
+     las centraría, flex-end las bajaría y stretch estiraría su alto automático. */
+  align-items: flex-start;
+}
+
+.numeros > div {
+  /* flex: crecimiento reducción base. El primer 1 reparte el ancho libre
+     en partes iguales; el segundo 1 permite ceder espacio si falta. La base
+     0 hace que el reparto empiece en cero y no en el ancho de cada número.
+     Con base auto, el reparto dependería del contenido. */
+  flex: 1 1 0;
+}
+
+/* align-self sustituye align-items únicamente para este hijo. auto volvería
+   a usar la alineación del padre; stretch llena el alto disponible. */
+.numeros > :nth-child(2) {
+  align-self: stretch;
+}
+
+/* center deja el mismo espacio por encima y por debajo del 6. */
+.numeros > :nth-child(6) {
+  align-self: center;
+}
+
+/* flex-end lleva el 9 al extremo final del eje transversal: abajo. */
+.numeros > :nth-child(9) {
+  align-self: flex-end;
+}

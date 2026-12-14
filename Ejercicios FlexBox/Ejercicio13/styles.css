@@ -1,0 +1,52 @@
+/* Estilos generales */
+
+body { margin: 0; font-family: sans-serif; }
+main { min-height: 100dvh; }
+
+.tarjeta {
+  width: min(30rem, 90%);
+  height: 20rem;
+  box-shadow: .4rem .4rem .6rem #999;
+}
+
+h2, h4, p { margin: 0; }
+h2 { color: white; background: black; }
+h4 { color: white; background: gray; }
+p { outline: 1px solid silver; outline-offset: -1px; }
+p::first-line { line-height: 2; }
+p { text-indent: .5rem; }
+
+/* Flexbox */
+
+main, h2, h4 {
+  /* main distribuye la tarjeta; cada encabezado distribuye su propio texto. */
+  display: flex;
+
+  /* En una fila, center centra horizontalmente; flex-start o flex-end
+     desplazarían el contenido hacia el inicio o el final. */
+  justify-content: center;
+
+  /* center centra verticalmente en cada línea; stretch, en cambio, intenta
+     llenar la altura disponible si el hijo tiene altura automática. */
+  align-items: center;
+}
+
+.tarjeta {
+  /* Dentro de la tarjeta se reparten sus tres hijos: h2, p y h4. */
+  display: flex;
+
+  /* column convierte la altura en eje principal; con row repartiríamos ancho. */
+  flex-direction: column;
+}
+
+h2, h4 {
+  /* 1 (grow): una parte del alto libre; 1 (shrink): puede ceder espacio;
+     0 (basis): empieza en cero, sin favorecer al texto más grande. */
+  flex: 1 1 0;
+}
+
+p {
+  /* 4 (grow) asigna cuatro partes al cuerpo; 1 (shrink) permite reducirlo;
+     0 (basis) mantiene la misma base que los encabezados. Total: 1 + 4 + 1. */
+  flex: 4 1 0;
+}

@@ -1,25 +1,68 @@
+/* Estilos generales */
 
-/* Único div: ocupa todo el ancho y alto del navegador */
-div {
-  display: flex;                 /* al ser de bloque, ocupa todo el ancho solo */
+body {
+  margin: 0;
+}
+
+.contenedor {
+  box-sizing: border-box;
   border: 2px solid red;
-  height: 100px;
-  width: 70%;
+  text-align: center;
+  color: white;
+  height: 100dvh;
+}
+
+.contenedor > :nth-child(1),
+.contenedor > :nth-child(10) { background: lightgreen; }
+.contenedor > :nth-child(2) { background: lightskyblue; }
+.contenedor > :nth-child(3) { background: magenta; }
+.contenedor > :nth-child(4) { background: black; }
+.contenedor > :nth-child(5) { background: yellow; }
+.contenedor > :nth-child(6) { background: chocolate; }
+.contenedor > :nth-child(7) { background: red; }
+.contenedor > :nth-child(8) { background: lightgray; }
+.contenedor > :nth-child(9) { background: greenyellow; }
+
+/* Flexbox */
+
+.contenedor {
+  /* flex crea un contenedor de bloque: por fuera ocupa el ancho disponible;
+     por dentro distribuye sus hijos directos (los article) con Flexbox.
+     inline-flex también distribuye los hijos, pero el contenedor se coloca en línea. */
+  display: flex;
+
+  /* flex-direction elige el eje principal y su sentido. En esta página:
+     row = de izquierda a derecha; row-reverse = de derecha a izquierda;
+     column = de arriba abajo; column-reverse = de abajo arriba.
+     El eje transversal es perpendicular al principal. */
   flex-direction: row;
-  
+
+  /* align-items alinea los hijos dentro de su línea en el eje transversal.
+     stretch estira la altura automática de cada franja hasta llenar la línea.
+     flex-start las situaría arriba; center, en el medio; flex-end, abajo.
+     baseline alinearía las líneas de base del texto en vez de los bordes. */
+  align-items: stretch;
 }
 
 article {
-  color: white;
-}
+  /* flex se escribe en el HIJO. Sus tres posiciones, de izquierda a derecha:
+     1. flex-grow: 0. No toma espacio sobrante; por eso queda blanco a la derecha.
+        Un factor 1 participaría en el reparto; un 2 recibiría el doble de
+        espacio EXTRA que un 1, no necesariamente el doble de ancho final.
+     2. flex-shrink: 1. Si falta espacio, puede ceder parte de su tamaño.
+        La reducción depende del factor y del tamaño base de cada hijo,
+        respetando sus tamaños mínimos. Con 0 no cedería nada.
+     3. flex-basis: 2rem. Parte de dos veces el tamaño de letra raíz, aquí
+        en anchura porque el eje es row. Admite longitudes, porcentajes y auto;
+        auto consulta el ancho (el alto en column) y, si es auto, el contenido.
 
-article:nth-child(1)  { background-color: lightgreen; }
-article:nth-child(2)  { background-color: lightskyblue; }
-article:nth-child(3)  { background-color: magenta; }
-article:nth-child(4)  { background-color: black; }
-article:nth-child(5)  { background-color: yellow; }
-article:nth-child(6)  { background-color: chocolate; }
-article:nth-child(7)  { background-color: red; }
-article:nth-child(8)  { background-color: lightgray; }
-article:nth-child(9)  { background-color: greenyellow; }
-article:nth-child(10) { background-color: lightgreen; }
+     Otras formas que puedes probar en lugar de la declaración de abajo:
+       flex: initial → 0 1 auto (valor inicial); flex: auto → 1 1 auto;
+       flex: none → 0 0 auto (ni crece ni se encoge).
+       flex: 1 → los navegadores usan 1 1 0% (parte de base cero si el
+       tamaño principal del contenedor está definido).
+       flex: 2rem → 1 1 2rem; flex: 2 3 → grow 2, shrink 3, base 0%;
+       flex: 2 3rem → grow 2, shrink 1, base 3rem.
+     Los factores son números sin unidad y no pueden ser negativos. */
+  flex: 0 1 2rem;
+}

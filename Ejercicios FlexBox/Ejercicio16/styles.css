@@ -1,0 +1,42 @@
+/* Estilos generales */
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; font-family: sans-serif; text-align: center; }
+header { padding: 20px; background: chocolate; }
+h1 { margin: 0; font-size: 24px; }
+section { padding: 24px; overflow-wrap: anywhere; background: gray; color: white; }
+section:nth-child(2) { background: white; color: black; }
+
+/* Flexbox */
+
+body {
+  /* header y main son los dos hijos flexibles de la página. */
+  display: flex;
+
+  /* column los coloca de arriba abajo. Así, crecer dentro de body significa
+     ganar altura, no ancho como ocurriría con row. */
+  flex-direction: column;
+}
+
+main {
+  /* 1 (grow) llena el alto restante bajo el título; 1 (shrink) permite
+     encoger; auto (basis) parte de la altura necesaria para el contenido. */
+  flex: 1 1 auto;
+
+  /* main es a su vez un contenedor. Su dirección inicial row coloca las
+     tres secciones en horizontal; stretch iguala sus alturas por defecto. */
+  display: flex;
+}
+
+section {
+  /* 0 (grow): no toma ancho extra; 0 (shrink): no reduce su base;
+     25% (basis): un cuarto del ancho interior de main, incluido el padding
+     por border-box. Las columnas laterales ocupan una parte cada una. */
+  flex: 0 0 25%;
+}
+
+section:nth-child(2) {
+  /* flex-basis cambia solo el tercer valor: el centro mide dos cuartos
+     (50%). Los dos factores siguen en cero, manteniendo la relación 1:2:1. */
+  flex-basis: 50%;
+}

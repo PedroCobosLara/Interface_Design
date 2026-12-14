@@ -1,0 +1,55 @@
+/* Estilos generales */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #263746;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  padding: 1.25rem;
+  background: #263746;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+nav {
+  background: #dfe6e9;
+  padding: 1rem 0;
+}
+
+nav a {
+  padding: .5rem min(2vw, 1rem);
+  border-radius: .25rem;
+  background: #3498db;
+  color: white;
+  font-size: clamp(.7rem, 3vw, .875rem);
+  text-decoration: none;
+}
+
+/* Flexbox */
+
+nav {
+  /* El nav es el contenedor; los enlaces son sus hijos flexibles. La dirección
+     predeterminada (row) hace que el eje principal sea horizontal aquí. */
+  display: flex;
+
+  /* nowrap mantiene una sola fila. No garantiza que todo quepa: si los
+     enlaces alcanzan su ancho mínimo, pueden desbordarse. wrap permitiría
+     nuevas filas y wrap-reverse las apilaría hacia el lado contrario. */
+  flex-wrap: nowrap;
+
+  /* justify-content distribuye el ancho que queda tras dimensionar los enlaces.
+     space-evenly: cinco enlaces dejan seis huecos iguales, contando los bordes.
+     space-between: cuatro huecos interiores iguales y ninguno en los bordes.
+     space-around: cada enlace recibe el mismo espacio a ambos lados; en el
+     interior se suman dos porciones y en cada borde solo queda una.
+     flex-start, center y flex-end agrupan los enlaces al inicio, en el centro
+     o al final. Ninguno de estos valores aumenta el ancho de los enlaces. */
+  justify-content: space-evenly;
+}
