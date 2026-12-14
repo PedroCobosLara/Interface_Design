@@ -1,0 +1,11 @@
+.grid-container {
+    background-color: bisque;
+    display: grid;
+    grid-template-columns: auto 40px auto;
+}
+
+.grid-container div {
+    background-color: aqua;
+    border: 1px solid black;
+    padding: 3px;
+}

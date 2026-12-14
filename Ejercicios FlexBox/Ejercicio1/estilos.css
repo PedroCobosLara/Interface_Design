@@ -1,0 +1,25 @@
+
+/* Único div: ocupa todo el ancho y alto del navegador */
+div {
+  display: flex;                 /* al ser de bloque, ocupa todo el ancho solo */
+  border: 2px solid red;
+  height: 100px;
+  width: 70%;
+  flex-direction: row;
+  
+}
+
+article {
+  color: white;
+}
+
+article:nth-child(1)  { background-color: lightgreen; }
+article:nth-child(2)  { background-color: lightskyblue; }
+article:nth-child(3)  { background-color: magenta; }
+article:nth-child(4)  { background-color: black; }
+article:nth-child(5)  { background-color: yellow; }
+article:nth-child(6)  { background-color: chocolate; }
+article:nth-child(7)  { background-color: red; }
+article:nth-child(8)  { background-color: lightgray; }
+article:nth-child(9)  { background-color: greenyellow; }
+article:nth-child(10) { background-color: lightgreen; }

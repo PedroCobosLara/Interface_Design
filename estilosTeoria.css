@@ -1,0 +1,135 @@
+p{
+    font-size: 30px;
+}
+*{
+    box-sizing: border-box;
+}
+.flex-container{
+    background-color: yellow;
+    padding: 20px;
+    display: flex; /* le indica que sean sus hijos flexibles, pero no que se ponga en fila o columna, se pone como row de forma predeterminada*/
+    flex-direction: row-reverse; /*arriba le hemos indicado que sea flexible, y ahora la forma en la que se coloca. Tambien hay:
+
+        - column
+        - column-reverse;
+        - row*/
+}
+article{
+    background-color: aqua;
+    font-size: 1.8rem;
+    padding: 10px;
+    margin: 5px;
+    width: 200px;
+}
+
+@media (max-width: 600px) {
+
+    .flex-container{
+    flex-direction: column; 
+    }
+
+    article{
+    width: 100%;
+    }
+ 
+}
+
+/* Ejemplo 2 */
+
+.flex-container-2 {
+    background-color: yellow;
+    padding: 20px;
+    display: flex; 
+    flex-direction: row;
+    flex-wrap: wrap; /*tmb esta nowrap(no hace na) y wrap-reverse(muy lioso) // pone las filas debajo conforme se hace pequeña la pantalla */
+    justify-content: center; /*coloca el texto segun le indiques/ star / end / center / space-between / space- araund / space - evenly */
+}
+
+/* Ejemplo 3 */
+
+.flex-container-3 {
+    background-color: yellow;
+    padding: 20px;
+    display: flex; 
+    flex-direction: column;
+    flex-wrap: wrap; /*tmb esta nowrap(no hace na) y wrap-reverse(muy lioso) // pone las filas debajo conforme se hace pequeña la pantalla */
+    justify-content: center; /*coloca el texto segun le indiques/ star / end / center / space-between / space- araund / space - evenly */
+}
+
+.flex-container-4{
+    background-color: navy;
+    padding: 20px;
+    display: flex; 
+    flex-direction: row;
+    flex-wrap: wrap; 
+    justify-content: center;
+    align-items:end; /* si esta en fila, este alinea verticalmente, pero si esta en columna, horizontalmente*/
+}
+
+.flex-container-5{
+    background-color:violet;
+    padding: 20px;
+    display: flex; 
+    flex-direction: row;
+    flex-wrap: wrap; 
+    align-content: flex-end; /*alinea las filas que se van creando con el wrap*/
+}
+
+.flex-container-6 {
+    display: flex;            /* 1. ¡Indispensable para que funcione 'order'! */
+    background-color: aqua;
+    border: 4px solid salmon; /* (Añadido 'solid' para que se vea el borde) */
+}
+
+.flex-container-6 article {
+    padding: 3px;
+    width: 100px;
+    height: 100px;           /* 2. Añadida la unidad px */
+    margin: 2px;
+    background-color: azure;
+    flex-grow: 1;
+}
+
+/* 3. Quitamos el espacio para seleccionar el último article */
+.flex-container-6 article:last-child {
+    order: -1;
+}
+
+.flex-container-7 {
+    display: flex;           
+    background-color: rgb(43, 255, 0);
+    border: 4px solid salmon; 
+}
+
+.flex-container-7 article {
+    padding: 3px;
+    width: 100px;
+    height: 100px;           
+    margin: 2px;
+    background-color: azure;
+    flex-grow: 1; /*Ocupamos todos los espacios por igual de todos los aticles */
+}
+
+.flex-container-7 article:nth-child(3) {
+    flex-grow: 2; /* la 3 ocupa mas que el resto */
+}
+
+.flex-container-8 {
+    display: flex;           
+    background-color: rgb(255, 94, 0);
+    border: 4px solid rgb(255, 0, 179); 
+}
+
+.flex-container-8 article {
+    padding: 3px;
+    width: 200px;
+    height: 100px;           
+    margin: 2px;
+    background-color: rgb(255, 255, 255);
+    flex-shrink: 1;
+   
+}
+
+.flex-container-8 article:nth-child(3) {
+    flex-shrink: 0; /* todos se reducen menos el 3 */
+}

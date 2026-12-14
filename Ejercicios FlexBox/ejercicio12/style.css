@@ -1,0 +1,46 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Contenedor que reparte las 3 cajas en horizontal */
+.contenedor-principal {
+    display: flex;
+    width: 100%;
+}
+
+/* Cada caja: 400px de alto, mínimo 30% de ancho, ocupan todo el ancho */
+.caja {
+    flex: 1;
+    min-width: 30%;
+    height: 400px;
+    border: 1px solid #333;
+
+    /* Imagen centrada horizontal y verticalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* La imagen ocupa el 50% de la caja sin perder proporción */
+.caja img {
+    width: 50%;
+    height: auto;
+}
+
+/* Pantallas de menos de 700px: cajas en vertical */
+@media (max-width: 700px) {
+    .contenedor-principal {
+        flex-direction: column;
+    }
+
+    .caja {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .caja img {
+        width: 80%;
+    }
+}

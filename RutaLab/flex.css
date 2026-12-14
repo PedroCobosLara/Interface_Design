@@ -1,0 +1,22 @@
+/* Escribe aquí las propiedades Flexbox necesarias. */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+ .menu {
+  display: flex;
+  gap: 28px;
+} 
+
+.hero{
+    display: flex;
+    justify-content: space-between;
+}
+
+#rutas{
+    display: flex;
+    flex-direction: row;
+}
+

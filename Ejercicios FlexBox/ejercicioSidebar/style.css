@@ -1,0 +1,22 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor{
+    gap: 2px;
+    display: flex;
+    height: 100vh;
+    margin: 0.2%;
+}
+
+#lateral{
+    background-color: lightgreen;
+    flex-basis: 30%;
+
+}
+
+#principal{
+    background-color: lightcoral;
+    flex-basis: 70%;
+}
