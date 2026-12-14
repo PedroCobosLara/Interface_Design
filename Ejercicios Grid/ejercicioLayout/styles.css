@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Times New Roman", serif;
+}
+
+/* Contenedor grid: ocupa toda la altura de la ventana */
+.layout {
+  display: grid;
+  height: 100vh;
+  gap: 6px;
+  padding: 6px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 2fr 1fr;
+  grid-template-areas:
+    "header header header header"
+    "menu   main   main   aside"
+    "menu   footer footer footer";
+}
+
+/* Estilo común de las cajas (header, nav, main, aside y footer).
+   El selector ".layout > *" significa "todos los hijos directos de .layout". */
+.layout > * {
+  /* FLEXBOX:
+     display: flex convierte cada caja en un contenedor flexible.
+     Sus hijos (en este caso el texto) pasan a colocarse según
+     dos ejes:
+       - Eje principal: horizontal por defecto (flex-direction: row).
+       - Eje cruzado: vertical, perpendicular al principal.
+     Importante: el grid organiza las CAJAS entre sí, y el flex
+     organiza lo que hay DENTRO de cada caja. Se pueden combinar. */
+  display: flex;
+
+  /* align-items alinea el contenido en el eje CRUZADO (vertical).
+     "center" lo centra verticalmente dentro de la caja. */
+  align-items: center;
+
+  /* justify-content alinea el contenido en el eje PRINCIPAL (horizontal).
+     "center" lo centra horizontalmente dentro de la caja.
+     Otros valores: flex-start (inicio), flex-end (final),
+     space-between (reparte el espacio entre elementos). */
+  justify-content: center;
+
+  background-color: lightgray;
+  border: 2px solid #f3e9c6;
+  font-size: 1rem;
+}
+
+/* Asignación de cada elemento a su área */
+header { grid-area: header; }
+nav    { grid-area: menu;   }
+main   { grid-area: main;   }
+aside  { grid-area: aside;  }
+footer { grid-area: footer; }
+
+/* Responsive: en pantallas pequeñas todo se apila en una columna */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr 2fr 1fr auto;
+    grid-template-areas:
+      "header"
+      "menu"
+      "main"
+      "aside"
+      "footer";
+  }
+
+  header,
+  nav,
+  footer {
+    min-height: 60px;
+  }
+}
