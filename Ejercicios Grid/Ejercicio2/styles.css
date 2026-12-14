@@ -1,0 +1,69 @@
+/* Estilos generales */
+
+.cuadricula {
+  box-sizing: border-box;
+  width: 600px;
+  height: 300px;
+  border: 1px solid black;
+  background: lightgray;
+}
+
+.cuadricula > div {
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 2rem;
+}
+
+.cuadricula > :nth-child(3n + 1) {
+  background: lightcoral;
+  border-color: red;
+}
+
+.cuadricula > :nth-child(3n + 2) {
+  background: lightskyblue;
+  border-color: royalblue;
+}
+
+.cuadricula > :nth-child(3n) {
+  background: lightgreen;
+  border-color: green;
+}
+
+/* Grid: distribución de las cajas */
+
+.cuadricula {
+  /* grid convierte los hijos directos en elementos de una cuadrícula. Por
+     defecto, se colocan en orden HTML, llenando una fila antes de la siguiente.
+     inline-grid haría lo mismo por dentro, pero situaría el contenedor en línea. */
+  display: grid;
+
+  /* 2fr 1fr define dos columnas. Tras descontar el hueco, Grid divide el
+     ancho libre en tres partes: dos para la izquierda y una para la derecha.
+     Con 1fr 1fr ambas medirían lo mismo; con px tendrían anchos fijos. */
+  grid-template-columns: 2fr 1fr;
+
+  /* repeat(2, 100px) crea dos filas, cada una de 100px de alto.
+     Con auto, el alto podría variar según el contenido y el espacio disponible. */
+  grid-template-rows: repeat(2, 100px);
+
+  /* Un solo valor de gap deja 20px entre filas y entre columnas, sin añadir
+     espacio en los bordes. Con dos valores, el primero sería row-gap (entre
+     filas) y el segundo column-gap (entre columnas). */
+  gap: 20px;
+}
+
+/* Flexbox: centrado del número dentro de cada caja */
+
+.cuadricula > div {
+  /* Cada caja sigue siendo un elemento del Grid exterior. display: flex hace
+     que, por dentro, pueda alinear su texto en dos ejes independientes. */
+  display: flex;
+
+  /* Con la dirección inicial row, center centra el número horizontalmente.
+     flex-start lo llevaría a la izquierda y flex-end a la derecha. */
+  justify-content: center;
+
+  /* center alinea en el eje transversal, aquí vertical. Con flex-start el
+     número quedaría arriba y con flex-end, abajo. */
+  align-items: center;
+}

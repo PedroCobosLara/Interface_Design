@@ -1,0 +1,72 @@
+/* Estilos generales */
+
+.cuadricula {
+  box-sizing: border-box;
+  width: 700px;
+  height: 250px;
+  border: 1px solid black;
+  background: lightgray;
+}
+
+.cuadricula > div {
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 2rem;
+}
+
+.cuadricula > :nth-child(3n + 1) {
+  background: lightcoral;
+  border-color: red;
+}
+
+.cuadricula > :nth-child(3n + 2) {
+  background: lightskyblue;
+  border-color: royalblue;
+}
+
+.cuadricula > :nth-child(3n) {
+  background: lightgreen;
+  border-color: green;
+}
+
+/* Grid: distribución de las cajas */
+
+.cuadricula {
+  /* grid convierte los hijos directos en elementos de una cuadrícula. Por
+     defecto, se colocan en orden HTML, llenando una fila antes de la siguiente.
+     inline-grid haría lo mismo por dentro, pero situaría el contenedor en línea. */
+  display: grid;
+
+  /* repeat(3, 120px) equivale a 120px 120px 120px: tres columnas fijas.
+     Con 1fr en lugar de 120px crecerían hasta consumir el ancho sobrante. */
+  grid-template-columns: repeat(3, 120px);
+
+  /* 70px define una única fila de altura fija; auto la ajustaría al contenido. */
+  grid-template-rows: 70px;
+
+  /* Un solo valor de gap deja 24px entre filas y entre columnas, sin añadir
+     espacio en los bordes. Con dos valores, el primero sería row-gap (entre
+     filas) y el segundo column-gap (entre columnas). */
+  gap: 24px;
+
+  /* justify-content mueve el conjunto de columnas en horizontal. center deja
+     el mismo espacio a ambos lados; start lo pegaría a la izquierda y end a
+     la derecha. justify-items, en cambio, movería cada caja dentro de su celda. */
+  justify-content: center;
+}
+
+/* Flexbox: centrado del número dentro de cada caja */
+
+.cuadricula > div {
+  /* Cada caja sigue siendo un elemento del Grid exterior. display: flex hace
+     que, por dentro, pueda alinear su texto en dos ejes independientes. */
+  display: flex;
+
+  /* Con la dirección inicial row, center centra el número horizontalmente.
+     flex-start lo llevaría a la izquierda y flex-end a la derecha. */
+  justify-content: center;
+
+  /* center alinea en el eje transversal, aquí vertical. Con flex-start el
+     número quedaría arriba y con flex-end, abajo. */
+  align-items: center;
+}
