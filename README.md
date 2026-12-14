@@ -1,15 +1,15 @@
-<!-- CABECERA: cambia los colores o el texto de la URL si quieres personalizarla -->
+<!-- CABECERA: edita assets/interface-header.svg para personalizarla -->
 <div align="center">
 
-<img width="100%" alt="Interface Design - Diseño de Interfaces Web" src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:0891B2&height=220&section=header&text=Interface%20Design&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=35&desc=Dise%C3%B1o%20de%20Interfaces%20Web%20%C2%B7%20DAW&descAlignY=57" />
+<img width="100%" alt="Interface Design · HTML5 y CSS3" src="assets/interface-header.svg" />
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
-![Flexbox](https://img.shields.io/badge/Flexbox-7C3AED?style=for-the-badge)
-![Grid](https://img.shields.io/badge/Grid-0891B2?style=for-the-badge)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Flexbox](https://img.shields.io/badge/Flexbox-E34F26?style=for-the-badge)
+![Grid](https://img.shields.io/badge/Grid-1572B6?style=for-the-badge)
 
-[![Último commit](https://img.shields.io/github/last-commit/PedroCobosLara/Interface_Design?style=flat-square&color=7C3AED&label=%C3%9Altima%20actualizaci%C3%B3n)](https://github.com/PedroCobosLara/Interface_Design/commits/main/)
-![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-0891B2?style=flat-square)
+[![Último commit](https://img.shields.io/github/last-commit/PedroCobosLara/Interface_Design?style=flat-square&color=E34F26&label=%C3%9Altima%20actualizaci%C3%B3n)](https://github.com/PedroCobosLara/Interface_Design/commits/main/)
+![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-1572B6?style=flat-square)
 
 **Diseño · Creatividad · Desarrollo web**
 
@@ -74,6 +74,6 @@ Web Application Developer
 
 *Aprendiendo, diseñando y mejorando con cada proyecto.*
 
-<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:0891B2&height=100&section=footer" />
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:E34F26,100:1572B6&height=100&section=footer" />
 
 </div>
