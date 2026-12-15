@@ -1,0 +1,297 @@
+/* Escribe aquí las propiedades Flexbox necesarias. */
+
+/* ==========================================================================
+   ESCRITORIO (1200 px)
+   ========================================================================== */
+
+/* ===== PASO 1 · CABECERA ===== */
+
+.cabecera {
+    /* display:flex convierte a .cabecera en contenedor flex: sus hijos
+       directos (.logo, .menu y .acceso) pasan a ser elementos flex y se
+       colocan en una fila (por defecto, el eje principal es horizontal). */
+    display: flex;
+
+    /* justify-content reparte los hijos a lo largo del eje principal
+       (aquí, horizontal). space-between pega el primer hijo al inicio, el
+       último al final y deja el espacio libre entre ellos: logo a la
+       izquierda, botón a la derecha y menú en medio. */
+    justify-content: space-between;
+
+    /* align-items alinea los hijos en el eje secundario (aquí, vertical).
+       center los centra verticalmente. */
+    align-items: center;
+}
+
+.menu {
+    /* Los enlaces <a> son hijos directos de .menu. Con display:flex pasan
+       a ser elementos flex y se colocan en horizontal. */
+    display: flex;
+
+    /* Reparte los enlaces a lo largo de la fila (ver .cabecera). */
+    justify-content: space-between;
+
+    /* Centra los enlaces verticalmente (ver .cabecera). */
+    align-items: center;
+}
+
+
+/* ===== PASO 2 · PRESENTACIÓN PRINCIPAL ===== */
+
+.hero {
+    /* Texto e ilustración, uno al lado del otro. */
+    display: flex;
+
+    /* Texto a la izquierda e ilustración a la derecha. */
+    justify-content: space-between;
+
+    /* Centra ambos bloques verticalmente. Sin esto, el valor por defecto
+       (stretch) los estiraría hasta la misma altura. */
+    align-items: center;
+}
+
+.hero-arte {
+    /* flex-shrink indica cuánto se encoge un elemento cuando falta espacio
+       en la fila. Por defecto vale 1 (se encoge). Con 0 no se encoge nunca
+       y mantiene su width. */
+    flex-shrink: 0;
+}
+
+
+/* ===== PASO 3 · ENCABEZADO DE EXPERIENCIAS ===== */
+
+.encabezado-seccion {
+    /* Hijos: el bloque del título y el contador. En una fila. */
+    display: flex;
+
+    /* Título a la izquierda y contador a la derecha. */
+    justify-content: space-between;
+
+    /* Ambos centrados verticalmente. */
+    align-items: center;
+}
+
+
+/* ===== PASO 4 · CATÁLOGO DE EXPERIENCIAS ===== */
+
+.catalogo {
+    /* Las tarjetas, en fila. */
+    display: flex;
+
+    /* flex-wrap controla si los hijos pueden saltar de línea. Por defecto
+       (nowrap) se quedan en una sola línea y se encogen. Con wrap, si no
+       caben, pasan a la línea siguiente. */
+    flex-wrap: wrap;
+
+    /* stretch es el valor por defecto de align-items: los elementos de una
+       misma fila se estiran en vertical hasta la altura de la más alta.
+       Así todas las tarjetas de una fila miden lo mismo, aunque sus
+       descripciones tengan distinta longitud. */
+    align-items: stretch;
+}
+
+.tarjeta {
+    /* flex-grow reparte el espacio libre de la fila entre los hijos.
+       Por defecto vale 0 (no crece). Con 1, cada tarjeta crece a partir de
+       su width para ocupar el espacio sobrante y las cuatro llenan todo el
+       ancho. Si una fila tiene menos tarjetas, se reparten esa fila. */
+    flex-grow: 1;
+
+    /* Además de ser elemento flex de .catalogo, .tarjeta es contenedor
+       flex de su propio contenido (.imagen y .contenido). */
+    display: flex;
+
+    /* column cambia el eje principal a vertical: los hijos se apilan de
+       arriba abajo. */
+    flex-direction: column;
+}
+
+
+/* ===== PASO 5 · CONTENIDO INTERIOR DE CADA TARJETA ===== */
+
+.contenido {
+    /* En .tarjeta (columna) el eje principal es vertical, así que
+       flex-grow reparte el espacio libre de la altura. Con 1, .contenido
+       ocupa toda la altura que deja la imagen. */
+    flex-grow: 1;
+
+    /* .contenido también es contenedor flex en columna: categoría, título,
+       párrafo y .datos se apilan en vertical. */
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido p {
+    /* Con 1, el párrafo absorbe el espacio vertical sobrante de .contenido
+       y empuja a .datos hasta abajo. Como todas las tarjetas de la fila
+       tienen la misma altura, la línea de duración y enlace queda a la
+       misma altura en todas, aunque los textos sean de distinta longitud. */
+    flex-grow: 1;
+}
+
+.datos {
+    /* Duración (span) y enlace (a) en una fila. */
+    display: flex;
+
+    /* Duración en el extremo izquierdo y "Ver detalle" en el derecho. */
+    justify-content: space-between;
+
+    /* Ambos centrados verticalmente. */
+    align-items: center;
+}
+
+
+/* ===== PASO 6 · BENEFICIOS ===== */
+
+.beneficios {
+    /* Igual que .catalogo: fila con salto de línea permitido y elementos
+       estirados en vertical (stretch), de modo que los bloques de una
+       misma fila tienen la misma altura. */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.beneficio {
+    /* Crece para ocupar el espacio libre de la fila (ver .tarjeta). */
+    flex-grow: 1;
+
+    /* También es contenedor flex de su contenido: el número y el bloque de
+       texto, uno junto al otro, en fila. */
+    display: flex;
+
+    /* flex-start alinea los hijos al inicio del eje secundario (arriba).
+       Cada uno conserva su altura en lugar de estirarse. */
+    align-items: flex-start;
+}
+
+
+/* ===== PASO 7 · BANDA DESTACADA ===== */
+
+.destacado {
+    /* Texto y botón, en una fila. */
+    display: flex;
+
+    /* Texto a la izquierda y botón a la derecha. */
+    justify-content: space-between;
+
+    /* Ambos centrados verticalmente. */
+    align-items: center;
+}
+
+
+/* ===== PASO 8 · PIE DE PÁGINA ===== */
+
+.pie {
+    /* Marca, enlaces y aviso legal, en una fila. */
+    display: flex;
+
+    /* Marca a la izquierda, aviso legal a la derecha y enlaces en medio. */
+    justify-content: space-between;
+
+    /* Los tres bloques centrados verticalmente. */
+    align-items: center;
+}
+
+.enlaces-pie {
+    /* Los <a> pasan a ser elementos flex, en horizontal. */
+    display: flex;
+}
+
+
+/* ==========================================================================
+   PASO 9 · TABLET (hasta 900 px)
+   Las reglas de dentro de @media solo se aplican con una ventana de 900 px
+   o menos. Se suman a las de escritorio y las sobrescriben si coinciden.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+    /* Con wrap, si logo, menú y botón no caben en una línea, los que
+       sobran pasan a la línea siguiente en lugar de encogerse. */
+    .cabecera {
+        flex-wrap: wrap;
+    }
+
+    /* Lo mismo para los enlaces del menú. */
+    .menu {
+        flex-wrap: wrap;
+    }
+
+    /* Los beneficios ya tienen wrap desde escritorio, así que se
+       organizan en varias filas (ver .beneficios). A 900 px su width
+       pasa a calc(50% - 18px) en estilos.css y flex-grow los estira para
+       llenar la fila: quedan dos en la primera fila y uno en la segunda,
+       ocupando todo el ancho. */
+
+    /* El pie puede ocupar varias líneas. */
+    .pie {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==========================================================================
+   PASO 10 · MÓVIL (hasta 600 px)
+   Se aplica además de lo de tablet, porque 600 px también es menor que
+   900 px.
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    /* Cabecera: logo, menú y botón, uno debajo de otro.
+       flex-direction:column cambia el eje principal a vertical, y con ello
+       align-items (que sigue en center) pasa a actuar en horizontal:
+       menú y botón quedan centrados. */
+    .cabecera {
+        flex-direction: column;
+    }
+
+    /* align-self es como align-items pero para un solo elemento. Aquí
+       saca al logo del centrado y lo pega a la izquierda. */
+    .logo {
+        align-self: flex-start;
+    }
+
+    /* Presentación: texto arriba e ilustración debajo (eje principal
+       vertical). Ambos bloques ya miden width:100% en estilos.css. */
+    .hero {
+        flex-direction: column;
+    }
+
+    /* Se anula el flex-shrink:0 de escritorio, de modo que la
+       ilustración vuelve a poder encogerse cuando falta espacio. */
+    .hero-arte {
+        flex-shrink: 1;
+    }
+
+    /* Encabezado de experiencias: contador debajo del título.
+       column apila los dos bloques y flex-start los alinea a la izquierda
+       (con center quedarían centrados horizontalmente). */
+    .encabezado-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Tarjetas y beneficios en una sola columna: no hace falta tocar nada
+       aquí. En móvil estilos.css les da width:100%, así que cada uno ocupa
+       una fila completa y flex-wrap:wrap los pasa a líneas distintas. */
+
+    /* Banda destacada: botón debajo del texto, alineados a la izquierda. */
+    .destacado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Pie: marca, enlaces y aviso legal apilados y alineados a la
+       izquierda. */
+    .pie {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Los enlaces del pie pueden saltar de línea si no caben. */
+    .enlaces-pie {
+        flex-wrap: wrap;
+    }
+}

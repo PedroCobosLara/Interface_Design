@@ -1,0 +1,166 @@
+/* Completa aquí las propiedades Flexbox. No modifiques index.html ni estilos.css. */
+
+/* ===== PASO 1 · CABECERA ===== */
+
+.cabecera {
+    /* display:flex convierte a .cabecera en contenedor flex: sus hijos
+       directos (.marca y .menu) pasan a ser elementos flex y se colocan
+       en una fila (por defecto, el eje principal es horizontal). */
+    display: flex;
+
+    /* justify-content reparte los hijos a lo largo del eje principal
+       (aquí, horizontal). space-between pega el primer hijo al inicio y
+       el último al final: la marca queda a la izquierda y el menú a la
+       derecha. */
+    justify-content: space-between;
+
+    /* align-items alinea los hijos en el eje secundario (aquí, vertical).
+       center los centra verticalmente. */
+    align-items: center;
+}
+
+.menu {
+    /* Los enlaces <a> son hijos directos de .menu. Con display:flex pasan
+       a ser elementos flex y se colocan en horizontal. */
+    display: flex;
+
+    /* Reparte los cuatro enlaces a lo largo de la fila (ver .cabecera). */
+    justify-content: space-between;
+
+    /* Centra los enlaces verticalmente (ver .cabecera). */
+    align-items: center;
+}
+
+
+/* ===== PASO 2 · PRESENTACIÓN ===== */
+
+.presentacion {
+    /* Texto e ilustración, uno al lado del otro. */
+    display: flex;
+
+    /* Texto a la izquierda, ilustración a la derecha, con el espacio
+       libre entre ambos. */
+    justify-content: space-between;
+
+    /* Centra ambos bloques verticalmente. Sin esto, el valor por defecto
+       (stretch) los estiraría hasta la misma altura. */
+    align-items: center;
+}
+
+.presentacion-ilustracion {
+    /* flex-shrink indica cuánto se encoge un elemento cuando falta espacio
+       en la fila. Por defecto vale 1 (se encoge). Con 0 no se encoge nunca
+       y mantiene su width de 390px. */
+    flex-shrink: 0;
+}
+
+
+/* ===== PASO 3 · TÍTULOS DE SECCIÓN ===== */
+
+.titulo-seccion {
+    /* Hijos: el bloque del título y el contador. En una fila. */
+    display: flex;
+
+    /* Título a la izquierda, contador a la derecha. */
+    justify-content: space-between;
+
+    /* Ambos centrados verticalmente. */
+    align-items: center;
+}
+
+
+/* ===== PASO 4 · TARJETAS DE CURSOS ===== */
+
+.lista-cursos {
+    /* Las tres tarjetas, en fila. */
+    display: flex;
+
+    /* flex-direction define el eje principal: row = horizontal (valor por
+       defecto, se escribe para dejarlo explícito). */
+    flex-direction: row;
+
+    /* flex-wrap controla si los hijos pueden saltar de línea. Por defecto
+       (nowrap) se quedan en una sola línea y se encogen. Con wrap, si no
+       caben, pasan a la línea siguiente. */
+    flex-wrap: wrap;
+}
+
+.curso {
+    /* flex-grow reparte el espacio libre de la fila entre los hijos.
+       Por defecto vale 0 (no crece). Con 1, cada tarjeta crece a partir de
+       su width (240px) para ocupar el espacio sobrante; si varias tienen 1,
+       se lo reparten a partes iguales. */
+    flex-grow: 1;
+
+    /* Además de ser elemento flex de .lista-cursos, .curso es contenedor
+       flex de su propio contenido (icono, h3, p y .pie-curso). */
+    display: flex;
+
+    /* column cambia el eje principal a vertical: los hijos se apilan de
+       arriba abajo. */
+    flex-direction: column;
+}
+
+.curso p {
+    /* En una tarjeta en columna, el eje principal es vertical, así que
+       flex-grow reparte el espacio libre de la altura (la tarjeta tiene
+       min-height). Con 1, el párrafo absorbe ese espacio y empuja a
+       .pie-curso hasta la parte inferior. */
+    flex-grow: 1;
+}
+
+.pie-curso {
+    /* Duración (span) y enlace (a) en una fila. */
+    display: flex;
+
+    /* Duración en el extremo izquierdo y enlace en el derecho. */
+    justify-content: space-between;
+
+    /* Ambos centrados verticalmente. */
+    align-items: center;
+}
+
+
+/* ===== PASO 5 · VENTAJAS ===== */
+
+.lista-ventajas {
+    /* Igual que .lista-cursos: fila con salto de línea permitido. */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.ventaja {
+    /* Igual que .curso: crece para ocupar el espacio libre de la fila. */
+    flex-grow: 1;
+
+    /* También es contenedor flex de su contenido: el número (strong) y el
+       bloque de texto (div), en fila. */
+    display: flex;
+    flex-direction: row;
+
+    /* En este caso, flex-start alinea los hijos al inicio del eje
+       secundario (arriba). Cada uno conserva su altura propia en lugar de
+       estirarse. */
+    align-items: flex-start;
+}
+
+
+/* ===== PASO 6 · PIE DE PÁGINA ===== */
+
+.pie-pagina {
+    /* Texto legal (span) y enlaces (.enlaces-pie), en una fila. */
+    display: flex;
+
+    /* Texto a la izquierda y enlaces a la derecha. */
+    justify-content: space-between;
+
+    /* Centrados verticalmente. */
+    align-items: center;
+}
+
+.enlaces-pie {
+    /* Los dos <a> pasan a ser elementos flex, en horizontal. */
+    display: flex;
+    flex-direction: row;
+}
