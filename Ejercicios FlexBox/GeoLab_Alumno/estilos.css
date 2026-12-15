@@ -1,0 +1,414 @@
+/* ESTILOS VISUALES YA RESUELTOS. NO MODIFICAR. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ecf2f4;
+    color: #17333e;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+p {
+    line-height: 1.45;
+}
+
+h2 {
+    font-size: 25px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+.sitio {
+    width: 94%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.barra {
+    padding: 20px 0;
+    gap: 16px;
+}
+
+.identidad {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1.3px;
+    white-space: nowrap;
+}
+
+.identidad span {
+    color: #287975;
+}
+
+.identidad small {
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.navegacion,
+.enlaces-finales {
+    gap: 20px;
+}
+
+.navegacion a,
+.enlaces-finales a {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+}
+
+.principal {
+    background: #17333e;
+    color: #fff;
+    border: 1px solid #17333e;
+}
+
+.contorno {
+    border: 1px solid #17333e;
+}
+
+.portada {
+    background: #b9e2d9;
+    padding: 26px;
+    border-radius: 16px;
+    gap: 26px;
+    margin-bottom: 28px;
+}
+
+.introduccion {
+    width: 60%;
+}
+
+.rotulo {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #206e69;
+    font-weight: 800;
+}
+
+h1 {
+    font-size: 54px;
+    line-height: 1.02;
+    margin: 9px 0 13px;
+    letter-spacing: -1.5px;
+}
+
+.introduccion>p:not(.rotulo) {
+    max-width: 540px;
+}
+
+.opciones {
+    margin-top: 18px;
+    gap: 10px;
+}
+
+.fecha {
+    width: 290px;
+    height: 220px;
+    border: 1px solid #17333e;
+    color: #c3e9dc;
+    background: #17333e;
+    border-radius: 12px;
+    padding: 20px;
+    gap: 10px;
+}
+
+.fecha strong {
+    font-size: 62px;
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.fecha span,
+.fecha small {
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.encabezado {
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.encabezado h2 {
+    margin-top: 4px;
+}
+
+.cantidad {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 13px;
+    background: #d7e5e9;
+    border-radius: 25px;
+    white-space: nowrap;
+}
+
+.laboratorios {
+    gap: 14px;
+}
+
+.laboratorio {
+    width: 18%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #d8e2e6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.franja {
+    height: 88px;
+    padding: 14px;
+    gap: 6px;
+}
+
+.franja strong {
+    font-size: 37px;
+}
+
+.franja span {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.clima {
+    background: #d4eaf5;
+}
+
+.tierra {
+    background: #f4d9bf;
+}
+
+.oceano {
+    background: #bce2de;
+}
+
+.energia {
+    background: #f6e4a5;
+}
+
+.espacio {
+    background: #ddd8f3;
+}
+
+.ficha {
+    padding: 14px;
+    gap: 9px;
+}
+
+.ubicacion {
+    color: #287975;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.descripcion {
+    font-size: 13px;
+    color: #4d626c;
+}
+
+.reserva {
+    border-top: 1px solid #dbe4e7;
+    padding-top: 10px;
+    font-weight: bold;
+    font-size: 12px;
+    gap: 6px;
+}
+
+.reserva a {
+    color: #236f6c;
+}
+
+.paneles {
+    margin-top: 24px;
+    gap: 16px;
+}
+
+.datos-visita,
+.entrada {
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.datos-visita {
+    background: #fff;
+    width: 65%;
+}
+
+.datos-visita h2 {
+    margin-bottom: 12px;
+}
+
+.detalle {
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.detalle h3 {
+    margin-bottom: 4px;
+}
+
+.detalle p {
+    font-size: 13px;
+    color: #4d626c;
+}
+
+.simbolo {
+    width: 34px;
+    height: 34px;
+    background: #d5ece7;
+    border-radius: 6px;
+    line-height: 34px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.entrada {
+    background: #d9def4;
+    width: 280px;
+    gap: 10px;
+}
+
+.entrada p:not(.rotulo) {
+    font-size: 14px;
+}
+
+.precio {
+    font-size: 30px;
+}
+
+.mensaje {
+    background: #f6e4a5;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 22px 0;
+    gap: 12px;
+}
+
+.mensaje p {
+    font-size: 14px;
+}
+
+.cierre {
+    border-top: 1px solid #ccdadd;
+    padding: 18px 0;
+    gap: 14px;
+}
+
+.cierre p,
+.cierre small {
+    color: #4d626c;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .navegacion {
+        width: 100%;
+    }
+
+    .navegacion,
+    .enlaces-finales {
+        gap: 12px;
+    }
+
+    .laboratorio {
+        width: 44%;
+    }
+
+    .fecha {
+        width: 230px;
+        height: 200px;
+    }
+
+    .fecha strong {
+        font-size: 48px;
+    }
+
+    .introduccion {
+        width: 65%;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .datos-visita {
+        width: 60%;
+    }
+
+    .entrada {
+        width: 240px;
+    }
+}
+
+@media (max-width: 600px) {
+    .barra {
+        padding: 12px 0;
+    }
+
+    .portada {
+        padding: 18px;
+    }
+
+    .introduccion,
+    .fecha,
+    .laboratorio,
+    .datos-visita,
+    .entrada {
+        width: 100%;
+    }
+
+    .fecha {
+        height: 150px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .franja {
+        height: 65px;
+    }
+
+    .ficha {
+        padding: 12px;
+    }
+
+    .paneles {
+        gap: 12px;
+    }
+
+    .cierre {
+        padding-bottom: 20px;
+    }
+}

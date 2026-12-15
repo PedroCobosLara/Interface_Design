@@ -1,0 +1,247 @@
+/* Escribe aquí tus reglas Flexbox y Media Queries. */
+
+/* Cabecera  */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.identidad {
+  flex-shrink: 0;
+  order: -1;
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-basis: 78%;
+}
+
+#btnprincipal {
+  order: 1;
+  justify-content: end;
+}
+
+/*Explorar*/
+
+.portada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.introduccion {
+  flex-shrink: 1;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.fecha {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+/* Laboratorios*/
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.laboratorios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.laboratorio {
+  display: flex;
+  flex-direction: column;
+}
+
+.franja {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ficha {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.reserva {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Pasaporte Geo*/
+
+.entrada {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  order: -1;
+}
+
+#consBono {
+  justify-content: end;
+  flex-shrink: 1;
+}
+
+/*Antes de venir*/
+
+.paneles {
+  display: flex;
+  align-items: center;
+}
+
+.datos-visita {
+  flex-shrink: 1;
+  flex-grow: 1;
+}
+
+.detalle {
+  display: flex;
+  align-items: start;
+}
+
+.simbolo {
+  flex-shrink: 0;
+}
+
+/*Clase*/
+
+.mensaje {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/*Pie*/
+.cierre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.enlaces-finales {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/*Tablet*/
+@media (max-width: 900px) {
+  .barra {
+    display: flex;
+    align-items: center;
+  }
+
+  #btnprincipal {
+    order: 1;
+  }
+
+  .navegacion {
+    justify-content: center;
+    align-items: end;
+    order: 0;
+    flex-basis: 65%;
+    align-self: end;
+  }
+
+  .entrada {
+    flex-shrink: 1;
+    order: -1;
+  }
+}
+
+/* Laboratorios*/
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.laboratorios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.laboratorio {
+  display: flex;
+  flex-direction: column;
+}
+
+.franja {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  flex-grow: 1;
+}
+
+.ficha {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.reserva {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .fecha {
+    align-items: end;
+  }
+
+  .portada {
+    flex-direction: column;
+    align-items: end;
+  }
+
+  .franja {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .paneles {
+    flex-direction: column;
+  }
+
+  .entrada {
+    flex-shrink: 1;
+    order: 1;
+  }
+
+  .mensaje {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .cierre {
+    flex-direction: column;
+    align-items: start;
+  }
+}
