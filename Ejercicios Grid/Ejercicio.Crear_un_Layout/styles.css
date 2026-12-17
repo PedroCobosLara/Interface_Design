@@ -1,0 +1,85 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: grid; /* Activa grid en el contenedor */
+  /* grid-template-columns: 1fr 1fr 1fr;  3 columnas iguales (fr = fracción del espacio) */
+  grid-template-columns: repeat(3, auto);
+  grid-template-rows: repeat(3, auto); /* 3 filas iguales */
+  row-gap: 5px; /* Separación entre filas */
+  column-gap: 5px; /* Separación entre columnas */
+  height: 100vh; /* Ocupa toda la altura de la ventana */
+}
+
+.layout > * {
+  display: flex; /* Solo para centrar el texto */
+  justify-content: center;
+  align-items: center;
+}
+
+/*
+  ============================================================
+   EN GRID SE CUENTAN LÍNEAS, NO COLUMNAS NI FILAS
+  ============================================================
+
+   3 columnas = 4 líneas verticales
+   3 filas    = 4 líneas horizontales
+
+             1             2             3             4   <- líneas verticales
+             |   col. 1    |   col. 2    |   col. 3    |
+             v             v             v             v
+        1 -> +-----------------------------------------+
+             |                                         |   fila 1
+             |                 HEADER                  |
+        2 -> +-------------+-------------+-------------+
+             |             |             |             |   fila 2
+             |             |    MAIN     |    ASIDE    |
+        3 -> |    MENU     +-------------+-------------+
+             |             |                           |   fila 3
+             |             |          FOOTER           |
+        4 -> +-------------+---------------------------+
+
+
+   ELEMENTO   COLUMNAS (de línea a línea)   FILAS (de línea a línea)
+   --------   ---------------------------   ------------------------
+   header              1 -> 4                       1 -> 2
+   menu                1 -> 2                       2 -> 4
+   main                2 -> 3                       2 -> 3
+   aside               3 -> 4                       2 -> 3
+   footer              2 -> 4                       3 -> 4
+
+   Truco: líneas = número de columnas (o filas) + 1
+*/
+
+header {
+  grid-column: 1 / 4; /* Ocupa las 3 columnas */
+  grid-row: 1 / 2; /* Primera fila */
+  border: 3px solid blue;
+}
+
+nav {
+  grid-column: 1 / 2; /* Primera columna */
+  grid-row: 2 / 4; /* Filas 2 y 3 */
+  border: 3px solid red;
+}
+
+main {
+  grid-column: 2 / 3; /* Segunda columna */
+  grid-row: 2 / 3; /* Segunda fila */
+  border: 3px solid green;
+}
+
+aside {
+  grid-column: 3 / 4; /* Tercera columna */
+  grid-row: 2 / 3; /* Segunda fila */
+  border: 3px solid orange;
+}
+
+footer {
+  grid-column: 2 / 4; /* Columnas 2 y 3 */
+  grid-row: 3 / 4; /* Tercera fila */
+  border: 3px solid purple;
+}

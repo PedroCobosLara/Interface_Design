@@ -1,0 +1,29 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: grid; /* Activa grid en el contenedor */
+  grid-template-columns: repeat(3, 170px); /* 3 columnas iguales */
+  grid-template-rows: repeat(2, 60px);
+  gap: 2px;
+  justify-content: center; /* Centra la tabla en horizontal */
+  align-content: center; /* Centra la tabla en vertical */
+  height: 100vh; /* Ocupa toda la altura de la ventana */
+}
+
+.layout > * {
+  display: flex; /* Solo para centrar el texto */
+  justify-content: center;
+  align-items: center;
+  background-color: gray;
+  color: white;
+}
+
+.celda1 {
+  order: 1; /* El resto tiene order 0, así que la celda 1 va al final */
+}
+
+/* EL RESTO NO HACE FALTA PORQUE SE PONE POR DEFECTO EN UNO */

@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: grid; /* Activa grid en el contenedor */
+  grid-template-columns: 100px 450px; /* Columna estrecha y columna ancha */
+  grid-template-rows: 60px auto 60px;
+  gap: 2px;
+  justify-content: center; /* Centra la tabla en horizontal */
+  align-content: center; /* Centra la tabla en vertical */
+  height: 100vh; /* Ocupa toda la altura de la ventana */
+}
+
+.layout > * {
+  display: flex; /* Solo para centrar el texto */
+  justify-content: center;
+  align-items: center;
+  background-color: gray;
+  color: white;
+}
+
+.celda1 {
+  grid-column: 2 / 3; /* Deja vacío el hueco de la columna 1 */
+  background-color: chocolate;
+}
+
+.celda3 {
+  padding: 20px;
+}
+
+.layout > .celda3 {
+  justify-content: flex-start; /* Texto a la izquierda, como en la figura */
+}
+
+.celda4 {
+  grid-column: 1 / 3;
+}
+
+/* EL RESTO NO HACE FALTA PORQUE SE PONE POR DEFECTO EN UNO */

@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: grid; /* Activa grid en el contenedor */
+  /* grid-template-columns: 1fr 1fr 1fr;  3 columnas iguales (fr = fracción del espacio) */
+  grid-template-columns: repeat(3, auto);
+  grid-template-rows: repeat(3, auto); /* 3 filas iguales */
+  gap: 2px;
+  height: 100vh; /* Ocupa toda la altura de la ventana */
+}
+
+.layout > * {
+  display: flex; /* Solo para centrar el texto*/
+  justify-content: center;
+  align-items: center;
+  border: 3px solid green;
+}
+.celda1{
+    grid-column: 1 / 4;
+}
+
+/* EL RESTO NO HACE FALTA PORQUE SE PONE POR DEFECTO EN UNO
